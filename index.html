@@ -1,0 +1,307 @@
+<!-- Nome: Yasmin Sousa Oliveira | Prontuário: SP3200949 -->
+<!-- Link do vídeo explicativo: INSERIR_LINK_AQUI -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel da Clínica 4.0</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="cabecalho">
+
+            <p class="identificacao">
+                CLÍNICA DE BEM-ESTAR
+            </p>
+
+            <h1>Painel da Clínica 4.0</h1>
+
+            <p class="subtitulo">
+                Cadastro e acompanhamento de pacientes
+            </p>
+
+            <div class="dados-aluno">
+
+                <p>
+                    <strong>Aluna:</strong>
+                    Yasmin Sousa Oliveira
+                </p>
+
+                <p>
+                    <strong>Prontuário:</strong>
+                    SP3200949
+                </p>
+
+                <p>
+                    <strong>Chave verificadora:</strong>
+                    <span id="chave-prontuario">Calculando...</span>
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <section class="formulario-container">
+
+            <h2>Cadastro de paciente</h2>
+
+            <form id="form-paciente">
+
+                <div class="campo">
+
+                    <label for="nome">Nome do paciente</label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        placeholder="Ex: Maria Silva"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="tipo">Tipo de atendimento</label>
+
+                    <select id="tipo" required>
+
+                        <option value="Particular">
+                            Particular
+                        </option>
+
+                        <option value="Convênio">
+                            Convênio
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="campo" id="campo-carteirinha" hidden>
+
+                    <label for="carteirinha">
+                        Número da carteirinha
+                    </label>
+
+                    <input
+                        type="text"
+                        id="carteirinha"
+                        placeholder="Digite a carteirinha"
+                    >
+
+                </div>
+
+
+                <div class="campo" id="campo-valor" hidden>
+
+                    <label for="valor-consulta">
+                        Valor da Consulta (R$)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="valor-consulta"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Ex: 150.00"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+               <label for="cep">CEP</label>
+
+            <input
+             type="text"
+            id="cep"
+            inputmode="numeric"
+            maxlength="9"
+            placeholder="Ex: 01001-000"
+            required
+      >
+    
+              <small>
+                        A cidade será consultada automaticamente.
+                    </small>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="cidade">Cidade/UF</label>
+
+                    <input
+                        type="text"
+                        id="cidade"
+                        placeholder="Preenchimento automático"
+                        readonly
+                        required
+                    >
+
+                </div>
+
+
+                <div class="linha-campos">
+
+                    <div class="campo">
+
+                        <label for="altura">Altura (m)</label>
+
+                        <input
+                            type="number"
+                            id="altura"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Ex: 1.65"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="peso">Peso (kg)</label>
+
+                        <input
+                            type="number"
+                            id="peso"
+                            min="0.1"
+                            step="0.1"
+                            placeholder="Ex: 68.5"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit">
+                    Cadastrar paciente
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="estatisticas-container">
+
+            <h2>Estatísticas da clínica</h2>
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <h3>Total de pacientes</h3>
+
+                    <p id="total-pacientes">0</p>
+
+                </article>
+
+
+                <article class="card">
+
+                    <h3>Particulares</h3>
+
+                    <p id="total-particulares">0</p>
+
+                </article>
+
+
+                <article class="card">
+
+                    <h3>Convênios</h3>
+
+                    <p id="total-convenios">0</p>
+
+                </article>
+
+
+                <article class="card">
+
+                    <h3>Média geral de IMC</h3>
+
+                    <p id="media-imc">0.00</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section class="tabela-container">
+
+            <h2>Relatório de pacientes</h2>
+
+            <div class="tabela-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Cidade/UF</th>
+                            <th>Altura</th>
+                            <th>Peso</th>
+                            <th>IMC</th>
+                            <th>Classificação</th>
+                            <th>Resumo / Financeiro</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="corpo-tabela">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            <p>Painel da Clínica 4.0</p>
+
+            <p>Desenvolvido por Yasmin Sousa Oliveira</p>
+
+            <p>
+                Prontuário: SP3200949 | Chave: 0
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script type="module" src="app.js"></script>
+
+</body>
+
+</html>
