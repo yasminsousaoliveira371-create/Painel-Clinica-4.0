@@ -1,7 +1,7 @@
 // Nome: Yasmin Sousa Oliveira
 // Prontuário: SP3200949
 // Chave calculada: 0
-// Link do vídeo explicativo: https://youtu.be/edz8dUFydoY
+// Link do vídeo explicativo: https://youtu.be/2KPnYYWg820
 
 import Paciente from "./Paciente.js";
 import PacienteConvenio from "./PacienteConvenio.js";
